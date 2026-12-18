@@ -45,9 +45,161 @@
 
 
 
-from datetime import datetime
+# from datetime import datetime
 
-birthday = datetime(2006,12,5)
+# birthday = datetime(1990,1,1)
 
-sentence = f'Jenn has a birthday on {birthday: %B %d, %Y}'
-print(sentence)
+# sentence = f'Jenn has a birthday on {birthday: %B %d, %Y}'
+# print(sentence)
+
+
+#
+
+
+
+
+
+
+         
+
+
+
+
+
+
+                              #   GENERATORS   #
+
+
+
+                   #  Much more redable and it wont store the entire 
+                      # data or any part of the data and also the memory will the approximately
+                        # same before and after the running code or exectuion
+
+
+
+
+# def square_numbers(nums):
+#     result = [] 
+#     for i in nums:                           
+#         result.append(i*i)              #Without generators      
+#     return result
+
+# my_nums = square_numbers([1,2,3,4,5])
+# print(my_nums)
+
+
+#
+
+
+
+# def square_numbers(nums):
+#     for i in nums:
+#         yield(i*i)                    #using generators we add "yield" keyword
+
+# my_nums = square_numbers([1,2,3,4,5])
+
+# for num in my_nums:
+#     print(num)
+
+
+#
+
+
+
+# my_nums = (x * x for x in [1,2,3,4,5])
+
+# print(my_nums)
+
+# for num in my_nums:
+#     print(num)
+
+
+
+#
+
+
+
+
+
+
+
+
+
+                         #  DECORATORS  #
+
+                             #   a Decorator is just a function that takes another function
+                                 #   as an argument adds somekind of functionality and then
+                                    #returns another function.
+
+
+
+# def outer_function(msg):
+#     def inner_function():
+#         print(msg)
+#     return inner_function                      #this code is not belongs to decators.
+
+# my_func = outer_function('Hi')
+# bye_func = outer_function('bye')
+
+# my_func()
+# bye_func()
+
+
+
+
+#
+
+
+
+
+def decorator_function(original_function):
+    def wrapper_function(*args, **kwargs):
+        print('wrapper executed this before {}'.format(original_function.__name__))
+        return original_function(*args, **kwargs)
+    return wrapper_function
+
+@decorator_function
+def display():
+    print('diaplay function ran')
+
+
+@decorator_function
+def display_info(name, age):
+    print('display_info ran with arguments ({}, {})'.format(name, age))
+display_info('John', 25)
+
+
+display()
+
+# decorated_display = decorator_function(display)      when @decorator_function used no
+                                                   #     no need of this 165 and 167 lines
+# decorated_display()                                      we can usse 168 line instead.
+
+print("\nHello man\n")
+
+
+
+def decorator_function(original_function):
+    def wrapper_function(*args, **kwargs):
+        print('wrapper executed this before {}'.format(original_function.__name__))
+        return original_function(*args, **kwargs)
+    return wrapper_function
+
+class decorator_class(object):
+    def __init__(self, *args, **kwargs):
+        print('call method executed this before {}'.format(self.original_functin.__name__))
+        return self.original_function(*args, **kwargs)
+
+
+@decorator_function
+def display():
+    print('diaplay function ran')
+
+
+@decorator_function
+def display_info(name, age):
+    print('display_info ran with arguments ({}, {})'.format(name, age))
+display_info('John', 25)
+
+
+display()
