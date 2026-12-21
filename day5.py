@@ -44,6 +44,18 @@
 
 #  With syntax   #
 
-with open("//home/farooq/December/day2.py", "r") as a:
-    data = a.read()
-    print(data)
+
+# with open("//home/farooq/December/day2.py", "r") as a:
+#     data = a.read()
+#     print(data)
+
+
+#
+
+
+
+      # Deleting a file   #
+
+    
+import os
+os.remove('/home/farooq/December-2/dayy55.py')
